@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="id" class="transition-colors duration-200">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromoGuard — Agen AI Promo Anti-Boncos | Dapur Geprek &amp; Kopi Nusantara</title>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('promoguard-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+      background-color: #f4f7f6;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(20, 184, 166, 0.08) 0px, transparent 45%);
+      min-height: 100vh;
+    }
+    html.dark body {
+      background-color: #020617;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.11) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(20, 184, 166, 0.09) 0px, transparent 42%);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(90deg);
+    }
+    .chevron-icon {
+      transition: transform 0.15s ease;
+    }
+    .trace-line::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: -14px;
+      width: 2px;
+      background: #e2e8f0;
+    }
+    html.dark .trace-line::before {
+      background: #334155;
+    }
+    .trace-line:last-child::before {
+      display: none;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide-in {
+      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes rowUpdatedPulse {
+      0% {
+        background-color: rgba(16, 185, 129, 0.38);
+      }
+      65% {
+        background-color: rgba(16, 185, 129, 0.22);
+      }
+      100% {
+        background-color: rgba(16, 185, 129, 0.08);
+      }
+    }
+    .row-just-updated {
+      animation: rowUpdatedPulse 1.5s ease-out both;
+    }
+    html.dark .row-just-updated {
+      animation: rowUpdatedPulseDark 1.5s ease-out both;
+    }
+    @keyframes rowUpdatedPulseDark {
+      0% {
+        background-color: rgba(52, 211, 153, 0.32);
+      }
+      65% {
+        background-color: rgba(52, 211, 153, 0.18);
+      }
+      100% {
+        background-color: rgba(16, 185, 129, 0.1);
+      }
+    }
+    @keyframes statusTextFade {
+      0% {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      15% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      85% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+    .status-text-rotate {
+      animation: statusTextFade 1.9s ease-in-out infinite;
+    }
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .toast-enter {
+      animation: toastIn 0.22s ease-out both;
+    }
+    .md-prose ul {
+      list-style-type: disc;
+      padding-left: 1.25rem;
+      margin: 0.4rem 0;
+    }
+    .md-prose ul ul {
+      list-style-type: circle;
+      margin: 0.2rem 0;
+    }
+    .md-prose ol {
+      list-style-type: decimal;
+      padding-left: 1.25rem;
+      margin: 0.4rem 0;
+    }
+    .md-prose li {
+      margin: 0.2rem 0;
+    }
+    .md-prose p {
+      margin: 0.4rem 0;
+    }
+    .md-prose p:first-child,
+    .md-prose h3:first-child,
+    .md-prose h4:first-child {
+      margin-top: 0;
+    }
+    .md-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .md-prose h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #064e3b;
+      margin: 0.85rem 0 0.35rem;
+      line-height: 1.35;
+    }
+    html.dark .md-prose h3 {
+      color: #6ee7b7;
+    }
+    .md-prose h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0.7rem 0 0.3rem;
+      line-height: 1.35;
+    }
+    html.dark .md-prose h4 {
+      color: #f1f5f9;
+    }
+    .md-prose blockquote {
+      border-left: 3px solid #10b981;
+      padding-left: 0.75rem;
+      margin: 0.5rem 0;
+      color: #475569;
+      font-style: italic;
+    }
+    html.dark .md-prose blockquote {
+      border-left-color: #34d399;
+      color: #cbd5e1;
+    }
+    .md-prose hr {
+      border: 0;
+      border-top: 1px solid #a7f3d0;
+      margin: 0.75rem 0;
+    }
+    html.dark .md-prose hr {
+      border-top-color: #065f46;
+    }
+    .soft-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .soft-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    html.dark .soft-scroll::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    html.dark .soft-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 antialiased transition-colors duration-200 dark:text-slate-100">
+  <!-- Header -->
+  <header class="relative z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900/95">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3.5">
+        <!-- Custom SVG Logo: Emerald-Teal Shield + Sparkle/Percent Tag -->
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-md shadow-emerald-600/20">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-11 w-11" aria-label="Logo PromoGuard">
+            <defs>
+              <linearGradient id="pgShieldGrad" x1="4" y1="2" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="52%" stop-color="#059669" />
+                <stop offset="100%" stop-color="#0f766e" />
+              </linearGradient>
+              <linearGradient id="pgGloss" x1="8" y1="4" x2="32" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <rect width="44" height="44" rx="12" fill="url(#pgShieldGrad)" />
+            <rect x="0.75" y="0.75" width="42.5" height="42.5" rx="11.25" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5" />
+            <path d="M22 6.5L33.5 11.1V21.1C33.5 28.4 28.6 34.4 22 37.3C15.4 34.4 10.5 28.4 10.5 21.1V11.1L22 6.5Z" fill="url(#pgGloss)" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Percent Tag Slash & Dots -->
+            <path d="M17.2 26.8L26.8 17.2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="17.8" cy="18.2" r="2.2" fill="#ffffff" />
+            <circle cx="26.2" cy="25.8" r="2.2" fill="#ffffff" />
+            <!-- Tiny AI Sparkle Accent -->
+            <path d="M29.8 10.2L30.5 12L32.3 12.7L30.5 13.4L29.8 15.2L29.1 13.4L27.3 12.7L29.1 12L29.8 10.2Z" fill="#a7f3d0" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white sm:text-xl">
+              PromoGuard
+            </h1>
+            <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/30">
+              Agen AI Promo Anti-Boncos
+            </span>
+          </div>
+          <p class="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 sm:text-sm">
+            <i data-lucide="store" class="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"></i>
+            <span id="store-name">Dapur Geprek &amp; Kopi Nusantara</span>
+            <span class="text-slate-300 dark:text-slate-600">•</span>
+            <span>Outlet Utama</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div
+          id="gemini-status-badge"
+          title="Memeriksa status koneksi Agen AI"
+          class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 ring-1 ring-inset ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700"
+        >
+          <span class="h-2 w-2 rounded-full bg-slate-400"></span>
+          <span>Memeriksa status...</span>
+        </div>
+
+        <button
+          id="btn-reset-demo"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-800 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-700 dark:hover:text-white"
+        >
+          <i data-lucide="rotate-ccw" class="h-3 w-3 text-slate-500 dark:text-slate-400"></i>
+          <span>Reset Simulasi</span>
+        </button>
+
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          aria-label="Ganti tema gelap atau terang"
+          title="Ganti tema gelap / terang"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300 dark:hover:border-slate-600 dark:hover:bg-slate-700"
+        >
+          <i id="theme-icon" data-lucide="moon" class="h-3.5 w-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- API Key Warning Banner (shown only if unconfigured) -->
+    <div id="api-warning-banner" class="mb-5 hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-sm dark:border-amber-500/40 dark:bg-amber-950/50 dark:text-amber-200">
+      <div class="flex items-start gap-3">
+        <i data-lucide="triangle-alert" class="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400"></i>
+        <div>
+          <p class="font-bold">GEMINI_API_KEY belum terkonfigurasi di server</p>
+          <p class="mt-0.5 text-xs text-amber-800 dark:text-amber-300/90">
+            Salin <code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono dark:bg-amber-900/60">.env.example</code> menjadi
+            <code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono dark:bg-amber-900/60">.env</code> lalu isi
+            <code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono dark:bg-amber-900/60">GEMINI_API_KEY</code> gratis dari Google AI Studio.
+            Anda tetap dapat melihat katalog menu dan menggunakan tombol Reset Simulasi.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Total Menu</span>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <i data-lucide="utensils" class="h-4 w-4"></i>
+          </span>
+        </div>
+        <div id="kpi-total-menus" class="mt-3 text-3xl font-bold tracking-tight text-slate-900 tabular-nums dark:text-white">0</div>
+        <p id="kpi-slow-menus" class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">0 menu kategori sepi</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Promo / Bundle Aktif</span>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-600 dark:bg-teal-500/15 dark:text-teal-400">
+            <i data-lucide="badge-percent" class="h-4 w-4"></i>
+          </span>
+        </div>
+        <div id="kpi-active-promos" class="mt-3 text-3xl font-bold tracking-tight text-teal-700 tabular-nums dark:text-teal-400">0</div>
+        <p id="kpi-active-breakdown" class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">0 diskon • 0 paket bundle</p>
+      </div>
+
+      <div id="kpi-pending-card" class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Menunggu Persetujuan</span>
+          <span id="kpi-pending-icon" class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
+            <i data-lucide="hourglass" class="h-4 w-4"></i>
+          </span>
+        </div>
+        <div id="kpi-pending-count" class="mt-3 text-3xl font-bold tracking-tight text-amber-600 tabular-nums dark:text-amber-400">0</div>
+        <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Menunggu konfirmasi pemilik</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Rata-rata Laba / Porsi</span>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+            <i data-lucide="trending-up" class="h-4 w-4"></i>
+          </span>
+        </div>
+        <div id="kpi-avg-profit" class="mt-3 text-3xl font-bold tracking-tight text-emerald-700 tabular-nums dark:text-emerald-400">Rp0</div>
+        <p id="kpi-fee-label" class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Setelah komisi aplikasi 25%</p>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Layout -->
+    <section class="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Left Column: Agent Panel & Friendly Trace -->
+      <div class="space-y-6 lg:col-span-7">
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <div>
+              <h2 class="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white sm:text-lg">
+                <i data-lucide="bot" class="h-5 w-5 text-emerald-600 dark:text-emerald-400"></i>
+                Panel Agen AI PromoGuard
+              </h2>
+              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Berikan instruksi bisnis dalam bahasa sehari-hari. Agen akan menganalisis data nyata &amp; menyusun draf aman.
+              </p>
+            </div>
+          </div>
+
+          <!-- Parameter Inputs -->
+          <div class="mb-4 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-700/80 dark:bg-slate-800/60 sm:grid-cols-2">
+            <div>
+              <label for="input-platform-fee" class="mb-1 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <span>Potongan Komisi Aplikasi (%)</span>
+                <span class="font-mono text-[11px] font-normal text-slate-500 dark:text-slate-400">Default 25%</span>
+              </label>
+              <div class="relative">
+                <input
+                  id="input-platform-fee"
+                  type="number"
+                  min="0"
+                  max="90"
+                  step="0.5"
+                  value="25"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 pr-8 text-sm font-semibold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                />
+                <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-bold text-slate-400">%</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="input-min-profit" class="mb-1 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <span>Target Laba Minimal (Rp)</span>
+                <span class="font-mono text-[11px] font-normal text-slate-500 dark:text-slate-400">Default Rp5.000</span>
+              </label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-xs font-bold text-slate-400">Rp</span>
+                <input
+                  id="input-min-profit"
+                  type="number"
+                  min="0"
+                  step="500"
+                  value="5000"
+                  class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm font-semibold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Quick Strategy Templates -->
+          <div class="mb-4">
+            <p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Template Strategi Cepat
+            </p>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <button
+                type="button"
+                data-scenario="1"
+                class="scenario-btn group flex flex-col items-start rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-50 hover:shadow-sm active:scale-[0.98] dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:hover:border-emerald-400/60 dark:hover:bg-emerald-500/15"
+              >
+                <span class="mb-1.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                  <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+                </span>
+                <span class="text-xs font-bold text-slate-900 group-hover:text-emerald-800 dark:text-slate-100 dark:group-hover:text-emerald-300">Dongkrak Menu Sepi</span>
+                <span class="mt-0.5 text-[11px] leading-snug text-slate-600 dark:text-slate-400">Cari diskon aman untuk menu kurang laris</span>
+              </button>
+
+              <button
+                type="button"
+                data-scenario="2"
+                class="scenario-btn group flex flex-col items-start rounded-xl border border-rose-200 bg-rose-50/70 p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-400 hover:bg-rose-50 hover:shadow-sm active:scale-[0.98] dark:border-rose-500/30 dark:bg-rose-500/10 dark:hover:border-rose-400/60 dark:hover:bg-rose-500/15"
+              >
+                <span class="mb-1.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-rose-600/10 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
+                  <i data-lucide="shield-alert" class="h-3.5 w-3.5"></i>
+                </span>
+                <span class="text-xs font-bold text-slate-900 group-hover:text-rose-800 dark:text-slate-100 dark:group-hover:text-rose-300">Cek Kelayakan Diskon 50%</span>
+                <span class="mt-0.5 text-[11px] leading-snug text-slate-600 dark:text-slate-400">Simulasi proteksi margin anti-boncos</span>
+              </button>
+
+              <button
+                type="button"
+                data-scenario="3"
+                class="scenario-btn group flex flex-col items-start rounded-xl border border-teal-200 bg-teal-50/70 p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-400 hover:bg-teal-50 hover:shadow-sm active:scale-[0.98] dark:border-teal-500/30 dark:bg-teal-500/10 dark:hover:border-teal-400/60 dark:hover:bg-teal-500/15"
+              >
+                <span class="mb-1.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-teal-600/10 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300">
+                  <i data-lucide="package-plus" class="h-3.5 w-3.5"></i>
+                </span>
+                <span class="text-xs font-bold text-slate-900 group-hover:text-teal-800 dark:text-slate-100 dark:group-hover:text-teal-300">Rancang Paket Bundling</span>
+                <span class="mt-0.5 text-[11px] leading-snug text-slate-600 dark:text-slate-400">Gabungkan menu laris &amp; sepi secara untung</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Instruction Form -->
+          <form id="agent-form" class="space-y-3">
+            <div>
+              <label for="input-instruction" class="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                Instruksi untuk Agen AI
+              </label>
+              <textarea
+                id="input-instruction"
+                rows="3"
+                placeholder="Contoh: Analisis seluruh menu minggu ini, pilih maksimal 2 menu paling sepi, lalu buatkan draf diskon aman..."
+                class="w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <i data-lucide="lock" class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"></i>
+                Agen tidak dapat mengubah harga secara langsung tanpa persetujuan Anda.
+              </p>
+
+              <button
+                id="btn-run-agent"
+                type="submit"
+                class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition hover:from-emerald-700 hover:to-teal-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <i data-lucide="play" class="h-4 w-4"></i>
+                <span>Jalankan Agen AI</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Agent Error Banner -->
+          <div id="agent-error-box" class="mt-4 hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800 dark:border-rose-500/40 dark:bg-rose-950/50 dark:text-rose-200">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="alert-circle" class="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400"></i>
+              <div>
+                <p class="font-bold">Agen tidak dapat menyelesaikan permintaan</p>
+                <p id="agent-error-text" class="mt-0.5 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Friendly Agent Workflow Panel -->
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+                <i data-lucide="activity" class="h-4 w-4 text-teal-600 dark:text-teal-400"></i>
+                Alur Kerja Agen
+              </h3>
+              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Ringkasan tiap langkah analisis margin dan pengecekan proteksi anti-boncos.
+              </p>
+            </div>
+
+            <span id="trace-step-badge" class="hidden rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              0 langkah
+            </span>
+          </div>
+
+          <!-- Dynamic Rotating Loading Card -->
+          <div id="trace-loading" class="hidden space-y-3 py-4">
+            <div class="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-3.5 text-sm font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+              <span class="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent dark:border-emerald-400 dark:border-t-transparent"></span>
+              <span id="trace-loading-text" class="status-text-rotate">Membaca data penjualan menu...</span>
+            </div>
+            <div class="h-14 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+            <div class="h-14 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+          </div>
+
+          <!-- Empty Trace State -->
+          <div id="trace-empty" class="rounded-xl border border-dashed border-slate-300 bg-slate-50/60 px-4 py-8 text-center dark:border-slate-700 dark:bg-slate-800/40">
+            <div class="mx-auto mb-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-400 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-500 dark:ring-slate-700">
+              <i data-lucide="list-tree" class="h-5 w-5"></i>
+            </div>
+            <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Belum ada eksekusi agen</p>
+            <p class="mx-auto mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
+              Pilih salah satu <strong>Template Strategi Cepat</strong> di atas lalu tekan
+              <strong>Jalankan Agen AI</strong> untuk melihat langkah analisis dan verifikasi margin secara transparan.
+            </p>
+          </div>
+
+          <!-- Trace Timeline -->
+          <div id="trace-list" class="soft-scroll hidden max-h-[420px] space-y-3 overflow-y-auto pr-1"></div>
+
+          <!-- Final Response Card -->
+          <div id="final-response-card" class="animate-fade-slide-in mt-5 hidden rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50/90 to-teal-50/60 p-4 dark:border-emerald-500/30 dark:from-emerald-950/50 dark:to-teal-950/40">
+            <div class="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+              <i data-lucide="message-square-text" class="h-4 w-4 text-emerald-600 dark:text-emerald-400"></i>
+              Ringkasan &amp; Rekomendasi Akhir Agen
+            </div>
+            <div id="final-response-content" class="md-prose soft-scroll max-h-[420px] overflow-y-auto pr-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Owner Approval Queue -->
+      <div class="lg:col-span-5 lg:sticky lg:top-4 self-start">
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <div>
+              <h2 class="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white sm:text-lg">
+                <i data-lucide="shield-check" class="h-5 w-5 text-amber-600 dark:text-amber-400"></i>
+                Antrean Persetujuan Pemilik
+              </h2>
+              <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Ubah nilai diskon/harga jika perlu, cek preview margin live, lalu setujui atau tolak.
+              </p>
+            </div>
+            <span
+              id="pending-queue-badge"
+              class="inline-flex min-w-[2rem] items-center justify-center rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 tabular-nums dark:bg-slate-800 dark:text-slate-300"
+            >
+              0
+            </span>
+          </div>
+
+          <!-- Empty Pending Queue -->
+          <div id="pending-empty" class="rounded-xl border border-dashed border-emerald-200 bg-emerald-50/40 px-4 py-10 text-center dark:border-emerald-500/30 dark:bg-emerald-500/5">
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-emerald-600 shadow-sm ring-1 ring-emerald-200 dark:bg-slate-800 dark:text-emerald-400 dark:ring-emerald-500/30">
+              <i data-lucide="check-check" class="h-6 w-6"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-800 dark:text-slate-100">Antrean persetujuan kosong</p>
+            <p class="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              Semua usulan promo dari Agen AI akan muncul di sini terlebih dahulu.
+              Tidak ada harga menu atau paket yang berubah tanpa persetujuan pemilik.
+            </p>
+          </div>
+
+          <!-- Pending Action Cards Container -->
+          <div id="pending-list" class="hidden space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Section: Tabbed Catalog & Audit Logs -->
+    <section class="rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 pt-4 dark:border-slate-800 sm:px-6">
+        <div class="flex gap-1" role="tablist">
+          <button
+            id="tab-btn-catalog"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="inline-flex items-center gap-2 border-b-2 border-emerald-600 px-4 pb-3 pt-1 text-sm font-bold text-emerald-700 transition dark:border-emerald-400 dark:text-emerald-400"
+          >
+            <i data-lucide="book-open" class="h-4 w-4"></i>
+            <span>Katalog Menu &amp; Bundle Aktif</span>
+          </button>
+          <button
+            id="tab-btn-audit"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="inline-flex items-center gap-2 border-b-2 border-transparent px-4 pb-3 pt-1 text-sm font-semibold text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+          >
+            <i data-lucide="history" class="h-4 w-4"></i>
+            <span>Audit Log Keputusan Manusia</span>
+            <span id="audit-count-pill" class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600 tabular-nums dark:bg-slate-800 dark:text-slate-300">0</span>
+          </button>
+        </div>
+
+        <div class="pb-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+          Simulasi tabel menggunakan komisi <strong id="catalog-fee-badge" class="font-mono text-slate-700 dark:text-slate-200">25%</strong>
+        </div>
+      </div>
+
+      <!-- Tab 1: Catalog & Active Bundles -->
+      <div id="tab-panel-catalog" class="p-5 sm:p-6">
+        <!-- Quick Filter Pills & Search -->
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div id="catalog-filter-pills" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter menu">
+            <button type="button" data-filter="ALL" class="filter-pill rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition">
+              Semua
+            </button>
+            <button type="button" data-filter="SEPI" class="filter-pill rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+              Sepi
+            </button>
+            <button type="button" data-filter="SEDANG" class="filter-pill rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+              Sedang
+            </button>
+            <button type="button" data-filter="LARIS" class="filter-pill rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+              Laris
+            </button>
+            <button type="button" data-filter="PROMO" class="filter-pill rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+              Sedang Promo
+            </button>
+          </div>
+
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"></i>
+            <input
+              id="catalog-search-input"
+              type="text"
+              placeholder="Cari nama menu..."
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-8 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-800"
+            />
+            <button
+              id="catalog-search-clear"
+              type="button"
+              aria-label="Hapus pencarian"
+              class="absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+            >
+              <i data-lucide="x" class="h-3 w-3"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/80">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-700/80">
+            <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:bg-slate-800/80 dark:text-slate-400">
+              <tr>
+                <th class="px-4 py-3">Menu</th>
+                <th class="px-4 py-3">Kategori</th>
+                <th class="px-4 py-3 text-right">Jual 7 Hari</th>
+                <th class="px-4 py-3 text-right">HPP</th>
+                <th class="px-4 py-3 text-right">Harga Normal</th>
+                <th class="px-4 py-3 text-center">Diskon Aktif</th>
+                <th class="px-4 py-3 text-right">Harga Efektif</th>
+                <th class="px-4 py-3 text-right">Komisi</th>
+                <th class="px-4 py-3 text-right">Laba Bersih / Porsi</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-tbody" class="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-slate-900"></tbody>
+          </table>
+        </div>
+
+        <!-- Active Bundles -->
+        <div class="mt-6">
+          <div class="mb-3 flex items-center justify-between">
+            <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+              <i data-lucide="package" class="h-4 w-4 text-teal-600 dark:text-teal-400"></i>
+              Paket Bundling Aktif
+            </h3>
+            <span id="bundle-count-label" class="text-xs font-medium text-slate-500 dark:text-slate-400">0 paket</span>
+          </div>
+          <div id="bundles-empty" class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-6 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-400">
+            Belum ada paket bundling aktif. Jalankan template <strong>Rancang Paket Bundling</strong> lalu setujui draf di Antrean Persetujuan Pemilik.
+          </div>
+          <div id="bundles-grid" class="hidden grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Audit Logs -->
+      <div id="tab-panel-audit" class="hidden p-5 sm:p-6">
+        <div id="audit-empty" class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-10 text-center dark:border-slate-700 dark:bg-slate-800/40">
+          <i data-lucide="file-clock" class="mx-auto mb-2 h-8 w-8 text-slate-400 dark:text-slate-500"></i>
+          <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Belum ada keputusan manusia tercatat</p>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Setiap aksi yang disetujui, diedit lalu disetujui, atau ditolak akan tercatat permanen di sini.
+          </p>
+        </div>
+
+        <div id="audit-table-wrap" class="hidden overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/80">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-700/80">
+            <thead class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:bg-slate-800/80 dark:text-slate-400">
+              <tr>
+                <th class="px-4 py-3">Waktu (UTC)</th>
+                <th class="px-4 py-3">Keputusan</th>
+                <th class="px-4 py-3">Aktor</th>
+                <th class="px-4 py-3">Ringkasan Perubahan</th>
+                <th class="px-4 py-3 text-right">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody" class="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-slate-900"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-6 pb-4 text-center text-xs text-slate-400 dark:text-slate-500">
+      PromoGuard • Asisten Strategi Promo UMKM • Menggunakan data simulasi
+    </footer>
+  </main>
+
+  <!-- Reject Modal -->
+  <div id="reject-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm dark:bg-slate-950/70">
+    <div class="animate-fade-slide-in w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+      <div class="mb-3 flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400">
+            <i data-lucide="x-circle" class="h-5 w-5"></i>
+          </span>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Tolak Usulan Promo</h3>
+            <p id="reject-modal-title" class="text-xs text-slate-500 dark:text-slate-400"></p>
+          </div>
+        </div>
+        <button id="reject-modal-close" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="reject-actor-input" class="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">Nama Peninjau</label>
+          <input
+            id="reject-actor-input"
+            type="text"
+            value="Pemilik UMKM"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+          />
+        </div>
+        <div>
+          <label for="reject-reason-input" class="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-200">Alasan Penolakan</label>
+          <textarea
+            id="reject-reason-input"
+            rows="2"
+            placeholder="Contoh: Margin masih terlalu tipis untuk minggu gajian"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+          ></textarea>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="reject-cancel-btn" type="button" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+          Batal
+        </button>
+        <button id="reject-confirm-btn" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-700">
+          Konfirmasi Tolak
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Simulation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm dark:bg-slate-950/70">
+    <div class="animate-fade-slide-in w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+      <div class="mb-3 flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400">
+          <i data-lucide="rotate-ccw" class="h-5 w-5"></i>
+        </span>
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Reset Simulasi?</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Kembali ke data awal Dapur Geprek &amp; Kopi Nusantara.</p>
+        </div>
+      </div>
+      <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+        Seluruh diskon aktif, paket bundling, antrean persetujuan pemilik, dan audit log akan dikembalikan ke kondisi awal yang bersih.
+      </p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="reset-cancel-btn" type="button" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+          Batal
+        </button>
+        <button id="reset-confirm-btn" type="button" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500">
+          Ya, Reset Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-2"></div>
+
+  <script>
+    const SCENARIOS = {
+      1: {
+        label: 'Dongkrak Menu Sepi',
+        prompt:
+          'Analisis seluruh menu minggu ini, pilih maksimal 2 menu yang paling sepi, lalu buatkan draf diskon aman agar tetap untung minimal Rp5.000 per porsi setelah komisi aplikasi 25%.',
+        fee: 25,
+        minProfit: 5000,
+      },
+      2: {
+        label: 'Cek Kelayakan Diskon 50%',
+        prompt:
+          'Saya mau kasih diskon 50% untuk Ayam Geprek Keju Lumer dan Nasi Kulit Crispy biar ramai akhir pekan ini!',
+        fee: 25,
+        minProfit: 5000,
+      },
+      3: {
+        label: 'Rancang Paket Bundling',
+        prompt:
+          'Gabungkan 1 menu paling laris dengan 1 menu paling sepi menjadi paket bundling menarik dengan laba bersih minimal Rp7.000 per paket setelah komisi 25%.',
+        fee: 25,
+        minProfit: 7000,
+      },
+    };
+
+    const TRACE_META = {
+      get_menu_performance: {
+        title: 'Menganalisis Performa & Margin Menu',
+        badge: 'Cek Data',
+        badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300',
+      },
+      simulate_promo_margin: {
+        title: 'Menghitung Simulasi Diskon Aman',
+        badge: 'Simulasi',
+        badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300',
+      },
+      simulate_bundle_margin: {
+        title: 'Menghitung Simulasi Paket Bundling',
+        badge: 'Simulasi',
+        badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300',
+      },
+      propose_discount_promo: {
+        title: 'Menyusun Draf Promo Diskon',
+        badge: 'Usulan Draf',
+        badgeClass: 'bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-300',
+      },
+      propose_bundle_promo: {
+        title: 'Menyusun Draf Paket Bundling',
+        badge: 'Usulan Draf',
+        badgeClass: 'bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-300',
+      },
+      GUARDRAIL_BLOCK: {
+        title: 'Proteksi Anti-Boncos Memblokir Promo',
+        badge: 'Diblokir',
+        badgeClass: 'bg-rose-600 text-white dark:bg-rose-600 dark:text-white',
+      },
+      FINAL_RESPONSE: {
+        title: 'Strategi Promo Siap Ditinjau',
+        badge: 'Selesai',
+        badgeClass: 'bg-emerald-600 text-white dark:bg-emerald-600 dark:text-white',
+      },
+    };
+
+    const LOADING_MESSAGES = [
+      'Membaca data penjualan menu...',
+      'Menyimulasikan potongan komisi & HPP...',
+      'Memeriksa batas aman anti-boncos...',
+    ];
+
+    const appState = {
+      data: null,
+      rejectTargetId: null,
+      activeTab: 'catalog',
+      isRunning: false,
+      lastTrace: [],
+      lastFinalResponse: '',
+      catalogFilter: 'ALL',
+      catalogSearch: '',
+      highlightedMenuId: null,
+      highlightTimer: null,
+      loadingTimer: null,
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRupiah(value) {
+      const n = Math.round(Number(value) || 0);
+      const sign = n < 0 ? '-' : '';
+      const formatted = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return `${sign}Rp${formatted}`;
+    }
+
+    function formatPct(value) {
+      const n = Number(value) || 0;
+      return Number.isInteger(n) ? `${n}%` : `${n.toFixed(1).replace(/\.0$/, '')}%`;
+    }
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const btn = document.getElementById('btn-theme-toggle');
+      if (!btn) return;
+      btn.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="h-3.5 w-3.5"></i>`;
+      btn.title = isDark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap';
+      lucide.createIcons({ nodes: [btn] });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const nextDark = !html.classList.contains('dark');
+      html.classList.toggle('dark', nextDark);
+      try {
+        localStorage.setItem('promoguard-theme', nextDark ? 'dark' : 'light');
+      } catch (_e) {}
+      syncThemeIcon();
+    }
+
+    function renderSimpleMarkdown(raw) {
+      const escaped = escapeHtml(raw || '');
+
+      const inlineFormat = (text) => {
+        const codeTokens = [];
+        let formatted = text.replace(/`([^`]+)`/g, (_match, code) => {
+          const idx = codeTokens.length;
+          codeTokens.push(
+            `<code class="rounded bg-emerald-100/80 px-1 py-0.5 font-mono text-xs text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200">${code}</code>`
+          );
+          return `\x00CODE${idx}\x00`;
+        });
+
+        formatted = formatted
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-slate-900 dark:text-white">$1</strong>')
+          .replace(/__(.+?)__/g, '<strong class="font-bold text-slate-900 dark:text-white">$1</strong>');
+
+        formatted = formatted
+          .replace(/(^|[^*\w])\*([^*\n]+?)\*(?![*\w])/g, '$1<em class="italic text-slate-800 dark:text-slate-200">$2</em>')
+          .replace(/(^|[^_\w])_([^_\n]+?)_(?![_\w])/g, '$1<em class="italic text-slate-800 dark:text-slate-200">$2</em>');
+
+        formatted = formatted.replace(/\*\*|\*/g, (m, offset, full) => {
+          const prev = full[offset - 1] || '';
+          const next = full[offset + m.length] || '';
+          const isMathOp = (/\d/.test(prev) && /\d/.test(next)) || (prev === ' ' && next === ' ');
+          return isMathOp ? m : '';
+        });
+
+        return formatted.replace(/\x00CODE(\d+)\x00/g, (_m, idx) => codeTokens[Number(idx)] || '');
+      };
+
+      const lines = escaped.split(/\r?\n/);
+      let html = '';
+      let inUl = false;
+      let inNestedUl = false;
+      let inOl = false;
+      let openLi = false;
+
+      const closeLi = () => {
+        if (openLi) {
+          html += '</li>';
+          openLi = false;
+        }
+      };
+
+      const closeNestedUl = () => {
+        if (inNestedUl) {
+          html += '</ul>';
+          inNestedUl = false;
+        }
+      };
+
+      const closeLists = () => {
+        closeNestedUl();
+        closeLi();
+        if (inUl) {
+          html += '</ul>';
+          inUl = false;
+        }
+        if (inOl) {
+          html += '</ol>';
+          inOl = false;
+        }
+      };
+
+      for (const rawLine of lines) {
+        const leadingSpaces = (rawLine.match(/^(\s*)/) || [''])[0].length;
+        const line = rawLine.trim();
+        if (!line) {
+          closeLists();
+          continue;
+        }
+
+        if (/^(?:---+|\*\*\*+|___+)$/.test(line)) {
+          closeLists();
+          html += '<hr />';
+          continue;
+        }
+
+        const headingMatch = line.match(/^(#{1,6})\s+(.*)$/);
+        if (headingMatch) {
+          closeLists();
+          const tag = headingMatch[1].length <= 2 ? 'h3' : 'h4';
+          html += `<${tag}>${inlineFormat(headingMatch[2].trim())}</${tag}>`;
+          continue;
+        }
+
+        const quoteMatch = line.match(/^&gt;\s?(.*)$/);
+        if (quoteMatch) {
+          closeLists();
+          html += `<blockquote>${inlineFormat(quoteMatch[1])}</blockquote>`;
+          continue;
+        }
+
+        const ulMatch = line.match(/^[-*•]\s+(.*)$/);
+        const olMatch = line.match(/^\d+\.\s+(.*)$/);
+
+        if (ulMatch && leadingSpaces >= 2 && (inUl || inOl)) {
+          if (!inNestedUl) {
+            html += '<ul>';
+            inNestedUl = true;
+          }
+          html += `<li>${inlineFormat(ulMatch[1])}</li>`;
+        } else if (ulMatch) {
+          closeNestedUl();
+          closeLi();
+          if (inOl) {
+            html += '</ol>';
+            inOl = false;
+          }
+          if (!inUl) {
+            html += '<ul>';
+            inUl = true;
+          }
+          html += `<li>${inlineFormat(ulMatch[1])}`;
+          openLi = true;
+        } else if (olMatch) {
+          closeNestedUl();
+          closeLi();
+          if (inUl) {
+            html += '</ul>';
+            inUl = false;
+          }
+          if (!inOl) {
+            html += '<ol>';
+            inOl = true;
+          }
+          html += `<li>${inlineFormat(olMatch[1])}`;
+          openLi = true;
+        } else {
+          closeLists();
+          html += `<p>${inlineFormat(line)}</p>`;
+        }
+      }
+      closeLists();
+      return html;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        success: 'border-emerald-200 bg-white text-emerald-900 dark:border-emerald-500/40 dark:bg-slate-900 dark:text-emerald-300',
+        error: 'border-rose-200 bg-white text-rose-900 dark:border-rose-500/40 dark:bg-slate-900 dark:text-rose-300',
+        info: 'border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200',
+        warning: 'border-amber-200 bg-white text-amber-900 dark:border-amber-500/40 dark:bg-slate-900 dark:text-amber-300',
+      };
+      const icons = {
+        success: 'check-circle-2',
+        error: 'alert-octagon',
+        info: 'info',
+        warning: 'triangle-alert',
+      };
+      const toast = document.createElement('div');
+      toast.className = `toast-enter flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium shadow-xl transition-all duration-200 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<i data-lucide="${icons[type] || icons.info}" class="mt-0.5 h-4 w-4 shrink-0"></i><span class="leading-relaxed">${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons({ nodes: [toast] });
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px) scale(0.97)';
+        setTimeout(() => toast.remove(), 220);
+      }, 3500);
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast('Teks promo disalin ke clipboard!', 'success');
+          return;
+        }
+      } catch (_e) {}
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Teks promo disalin ke clipboard!', 'success');
+      } catch (_e) {
+        showToast('Gagal menyalin teks promo.', 'error');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function buildMenuPromoCopy(menu) {
+      const store = (appState.data && appState.data.store_name) || 'Dapur Geprek & Kopi Nusantara';
+      const savings = Math.max(0, Number(menu.base_price) - Number(menu.effective_price));
+      return [
+        `PROMO SPESIAL ${store.toUpperCase()}!`,
+        `Nikmati ${menu.name} dengan DISKON ${formatPct(menu.active_discount_pct)}!`,
+        `Harga Normal: ${formatRupiah(menu.base_price)}`,
+        `Harga Promo: ${formatRupiah(menu.effective_price)} (Hemat ${formatRupiah(savings)}!)`,
+        `Pesan sekarang di aplikasi pesan-antar favoritmu sebelum kehabisan!`,
+      ].join('\n');
+    }
+
+    function buildBundlePromoCopy(bundle) {
+      const store = (appState.data && appState.data.store_name) || 'Dapur Geprek & Kopi Nusantara';
+      const menus = appState.data ? appState.data.menus || [] : [];
+      const menuMap = Object.fromEntries(menus.map((m) => [m.id, m]));
+      const ids = bundle.menu_ids || [];
+      const normalTotal = ids.reduce((acc, id) => acc + (menuMap[id] ? Number(menuMap[id].base_price) : 0), 0);
+      const savings = Math.max(0, normalTotal - Number(bundle.bundle_price));
+      const namesText = (bundle.menu_names || []).join(' + ');
+      const lines = [
+        `PAKET HEMAT ${store.toUpperCase()}!`,
+        `${bundle.bundle_name}: ${namesText}`,
+      ];
+      if (normalTotal > 0 && savings > 0) {
+        lines.push(`Harga Satuan: ${formatRupiah(normalTotal)}`);
+        lines.push(`Harga Paket: ${formatRupiah(bundle.bundle_price)} (Hemat ${formatRupiah(savings)}!)`);
+      } else {
+        lines.push(`Cuma ${formatRupiah(bundle.bundle_price)} per paket!`);
+      }
+      lines.push(`Yuk order sekarang selagi promo masih berlaku!`);
+      return lines.join('\n');
+    }
+
+    function riskBadgeHtml(status) {
+      if (status === 'BONCOS') {
+        return '<span class="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-500/20 dark:text-rose-300 dark:ring-rose-500/30">BONCOS</span>';
+      }
+      if (status === 'WASPADA') {
+        return '<span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-500/20 dark:text-amber-300 dark:ring-amber-500/30">WASPADA</span>';
+      }
+      return '<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/20 dark:text-emerald-300 dark:ring-emerald-500/30">AMAN</span>';
+    }
+
+    function perfBadgeHtml(cat) {
+      if (cat === 'LARIS') {
+        return '<span class="ml-1.5 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">LARIS</span>';
+      }
+      if (cat === 'SEPI') {
+        return '<span class="ml-1.5 rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">SEPI</span>';
+      }
+      return '<span class="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">SEDANG</span>';
+    }
+
+    function getCurrentFeePct() {
+      const val = parseFloat(document.getElementById('input-platform-fee').value);
+      return Number.isFinite(val) && val >= 0 && val < 100 ? val : 25;
+    }
+
+    function renderState(state) {
+      appState.data = state;
+
+      document.getElementById('store-name').textContent = state.store_name || 'Dapur Geprek & Kopi Nusantara';
+      const badge = document.getElementById('gemini-status-badge');
+      const warnBanner = document.getElementById('api-warning-banner');
+      if (state.gemini_configured) {
+        const modelName = state.gemini_model || 'gemini-3.5-flash-lite';
+        badge.title = `Terhubung ke model: ${modelName}`;
+        badge.className = 'inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/30';
+        badge.innerHTML = '<span class="h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span><span>Agen AI Aktif</span>';
+        warnBanner.classList.add('hidden');
+      } else {
+        badge.title = 'GEMINI_API_KEY belum terkonfigurasi';
+        badge.className = 'inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/30';
+        badge.innerHTML = '<span class="h-2 w-2 rounded-full bg-amber-500 dark:bg-amber-400"></span><span>API Key Belum Diatur</span>';
+        warnBanner.classList.remove('hidden');
+      }
+
+      const kpi = state.kpi || {};
+      const feePct = state.platform_fee_pct ?? 25;
+      document.getElementById('kpi-total-menus').textContent = kpi.total_menus ?? 0;
+      document.getElementById('kpi-slow-menus').textContent = `${kpi.slow_menus_count ?? 0} menu kategori sepi`;
+      document.getElementById('kpi-active-promos').textContent = kpi.active_promos_count ?? 0;
+      document.getElementById('kpi-active-breakdown').textContent = `${kpi.active_discounts_count ?? 0} diskon • ${kpi.active_bundles_count ?? 0} paket bundle`;
+      document.getElementById('kpi-pending-count').textContent = kpi.pending_count ?? 0;
+      document.getElementById('kpi-avg-profit').textContent = formatRupiah(kpi.avg_net_profit ?? 0);
+      document.getElementById('kpi-fee-label').textContent = `Setelah komisi aplikasi ${formatPct(feePct)}`;
+      document.getElementById('catalog-fee-badge').textContent = formatPct(feePct);
+
+      const pendingCard = document.getElementById('kpi-pending-card');
+      const pendingBadge = document.getElementById('pending-queue-badge');
+      if ((kpi.pending_count ?? 0) > 0) {
+        pendingCard.classList.add('ring-2', 'ring-amber-400/50', 'border-amber-200', 'dark:border-amber-500/40');
+        pendingBadge.className = 'inline-flex min-w-[2rem] items-center justify-center rounded-full bg-amber-500 px-2.5 py-1 text-xs font-bold text-white shadow-sm tabular-nums animate-pulse';
+      } else {
+        pendingCard.classList.remove('ring-2', 'ring-amber-400/50', 'border-amber-200', 'dark:border-amber-500/40');
+        pendingBadge.className = 'inline-flex min-w-[2rem] items-center justify-center rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 tabular-nums dark:bg-slate-800 dark:text-slate-300';
+      }
+      pendingBadge.textContent = kpi.pending_count ?? 0;
+
+      renderPendingActions(state.pending_actions || []);
+      renderCatalog(state.menus || [], state.active_bundles || []);
+      renderAuditLogs(state.audit_logs || []);
+      lucide.createIcons();
+    }
+
+    function calcDiscountPreview(basePrice, hpp, discountPct, feePct, minTarget) {
+      const price = Math.round(basePrice * (1 - discountPct / 100));
+      const fee = Math.round(price * (feePct / 100));
+      const profit = price - fee - hpp;
+      const risk = profit <= 0 ? 'BONCOS' : profit < minTarget ? 'WASPADA' : 'AMAN';
+      return { price, fee, profit, risk };
+    }
+
+    function calcBundlePreview(bundlePrice, totalHpp, feePct, minTarget) {
+      const price = Math.round(bundlePrice);
+      const fee = Math.round(price * (feePct / 100));
+      const profit = price - fee - totalHpp;
+      const risk = profit <= 0 ? 'BONCOS' : profit < minTarget ? 'WASPADA' : 'AMAN';
+      return { price, fee, profit, risk };
+    }
+
+    function renderPendingActions(actions) {
+      const emptyEl = document.getElementById('pending-empty');
+      const listEl = document.getElementById('pending-list');
+      if (!actions.length) {
+        emptyEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.classList.remove('hidden');
+
+      listEl.innerHTML = actions
+        .map((action, idx) => {
+          const p = action.payload || {};
+          const isDiscount = action.action_type === 'DISCOUNT';
+          const before = p.before || {};
+          const after = p.after || {};
+          const feePct = Number(p.platform_fee_pct ?? 25);
+          const minTarget = Number(p.min_profit_target ?? 5000);
+          const typeBadge = isDiscount
+            ? '<span class="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/30">DISKON</span>'
+            : '<span class="inline-flex items-center gap-1 rounded-md bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-700 ring-1 ring-inset ring-teal-600/20 dark:bg-teal-500/15 dark:text-teal-300 dark:ring-teal-400/30">BUNDLING</span>';
+
+          const hppVal = isDiscount ? Number(p.hpp || 0) : Number(p.total_hpp || 0);
+          const subtitle = isDiscount
+            ? `${escapeHtml(p.menu_name || '')} • Penjualan ${Number(p.weekly_sales || 0)}/minggu`
+            : `${(p.menu_names || []).map(escapeHtml).join(' + ')}`;
+
+          const inputBlock = isDiscount
+            ? `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-semibold text-slate-700 dark:text-slate-200" for="override-${action.id}">
+                  Ubah Diskon (%)
+                </label>
+                <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  Maks aman: <strong class="font-mono text-emerald-700 dark:text-emerald-400">${formatPct(p.max_safe_discount_pct ?? 0)}</strong>
+                </span>
+              </div>
+              <div class="relative mt-1">
+                <input
+                  id="override-${action.id}"
+                  type="number"
+                  min="0"
+                  max="95"
+                  step="0.1"
+                  value="${Number(p.discount_pct ?? 0)}"
+                  data-action-id="${action.id}"
+                  data-action-type="DISCOUNT"
+                  data-base-price="${Number(p.base_price || 0)}"
+                  data-hpp="${hppVal}"
+                  data-fee-pct="${feePct}"
+                  data-min-target="${minTarget}"
+                  class="override-input w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 pr-8 text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                />
+                <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs font-bold text-slate-400">%</span>
+              </div>
+            `
+            : `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-semibold text-slate-700 dark:text-slate-200" for="override-${action.id}">
+                  Ubah Harga Bundle (Rp)
+                </label>
+                <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  Min aman: <strong class="font-mono text-emerald-700 dark:text-emerald-400">${formatRupiah(p.min_safe_bundle_price ?? 0)}</strong>
+                </span>
+              </div>
+              <div class="relative mt-1">
+                <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-xs font-bold text-slate-400">Rp</span>
+                <input
+                  id="override-${action.id}"
+                  type="number"
+                  min="1000"
+                  step="500"
+                  value="${Math.round(Number(p.bundle_price ?? 0))}"
+                  data-action-id="${action.id}"
+                  data-action-type="BUNDLE"
+                  data-hpp="${hppVal}"
+                  data-fee-pct="${feePct}"
+                  data-min-target="${minTarget}"
+                  class="override-input w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-9 pr-3 text-sm font-bold text-slate-900 tabular-nums focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+                />
+              </div>
+            `;
+
+          return `
+            <article
+              style="animation-delay: ${Math.min(idx * 60, 240)}ms"
+              class="animate-fade-slide-in rounded-xl border border-slate-200 bg-slate-50/50 p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-800/60"
+              data-card-id="${action.id}"
+            >
+              <div class="mb-2 flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="mb-1 flex flex-wrap items-center gap-1.5">
+                    ${typeBadge}
+                    <span class="font-mono text-[10px] font-semibold text-slate-400">#${action.id}</span>
+                  </div>
+                  <h3 class="text-sm font-bold leading-snug text-slate-900 dark:text-white">${escapeHtml(action.title)}</h3>
+                  <p class="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">${subtitle}</p>
+                </div>
+                <div id="risk-badge-${action.id}" class="shrink-0">
+                  ${riskBadgeHtml(action.risk_status)}
+                </div>
+              </div>
+
+              <!-- Before vs After Table -->
+              <div class="my-3 overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+                <table class="w-full text-xs">
+                  <thead class="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                    <tr>
+                      <th class="px-2.5 py-1.5 text-left">Komponen</th>
+                      <th class="px-2.5 py-1.5 text-right">Sebelum</th>
+                      <th class="px-2.5 py-1.5 text-right">Sesudah Promo</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 tabular-nums dark:divide-slate-800">
+                    <tr>
+                      <td class="px-2.5 py-1.5 text-slate-600 dark:text-slate-300">Harga Jual</td>
+                      <td class="px-2.5 py-1.5 text-right text-slate-600 dark:text-slate-400">${formatRupiah(before.price)}</td>
+                      <td id="after-price-${action.id}" class="px-2.5 py-1.5 text-right font-semibold text-slate-900 dark:text-white">${formatRupiah(after.price)}</td>
+                    </tr>
+                    <tr>
+                      <td class="px-2.5 py-1.5 text-slate-600 dark:text-slate-300">Komisi (${formatPct(feePct)})</td>
+                      <td class="px-2.5 py-1.5 text-right text-slate-600 dark:text-slate-400">-${formatRupiah(before.platform_fee)}</td>
+                      <td id="after-fee-${action.id}" class="px-2.5 py-1.5 text-right text-slate-700 dark:text-slate-300">-${formatRupiah(after.platform_fee)}</td>
+                    </tr>
+                    <tr>
+                      <td class="px-2.5 py-1.5 text-slate-600 dark:text-slate-300">HPP Bahan</td>
+                      <td class="px-2.5 py-1.5 text-right text-slate-600 dark:text-slate-400">-${formatRupiah(hppVal)}</td>
+                      <td class="px-2.5 py-1.5 text-right text-slate-700 dark:text-slate-300">-${formatRupiah(hppVal)}</td>
+                    </tr>
+                    <tr class="bg-slate-50/70 font-bold dark:bg-slate-800/70">
+                      <td class="px-2.5 py-2 text-slate-800 dark:text-slate-100">Laba Bersih</td>
+                      <td class="px-2.5 py-2 text-right text-slate-700 dark:text-slate-300">${formatRupiah(before.net_profit)}</td>
+                      <td id="after-profit-${action.id}" class="px-2.5 py-2 text-right ${Number(after.net_profit) <= 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}">${formatRupiah(after.net_profit)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- AI Reasoning -->
+              <div class="mb-3 rounded-lg bg-white px-3 py-2 text-xs leading-relaxed text-slate-600 ring-1 ring-inset ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700">
+                <span class="font-bold text-slate-800 dark:text-white">Alasan AI:</span> ${escapeHtml(action.ai_reasoning)}
+              </div>
+
+              <!-- Live Override Input -->
+              <div class="mb-3 rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
+                ${inputBlock}
+                <p id="override-warn-${action.id}" class="mt-1.5 hidden text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+                  Nilai ini menyebabkan kerugian (BONCOS). Kurangi diskon / naikkan harga agar aman.
+                </p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  id="approve-btn-${action.id}"
+                  data-approve-id="${action.id}"
+                  data-action-type="${action.action_type}"
+                  data-target-menu-id="${isDiscount ? Number(p.menu_id || action.target_menu_id || 0) : 0}"
+                  class="approve-btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 dark:disabled:bg-slate-700 dark:disabled:text-slate-400"
+                >
+                  <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                  <span>Setujui &amp; Terapkan</span>
+                </button>
+                <button
+                  type="button"
+                  data-reject-id="${action.id}"
+                  data-reject-title="${escapeHtml(action.title)}"
+                  class="reject-btn inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-100 active:scale-[0.98] dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25"
+                >
+                  <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                  <span>Tolak</span>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('.override-input').forEach((input) => {
+        input.addEventListener('input', () => {
+          const actionId = input.dataset.actionId;
+          const actionType = input.dataset.actionType;
+          const hpp = Number(input.dataset.hpp);
+          const feePct = Number(input.dataset.feePct);
+          const minTarget = Number(input.dataset.minTarget);
+          const rawVal = parseFloat(input.value);
+
+          if (!Number.isFinite(rawVal) || rawVal < 0) return;
+
+          const preview =
+            actionType === 'DISCOUNT'
+              ? calcDiscountPreview(Number(input.dataset.basePrice), hpp, Math.min(100, rawVal), feePct, minTarget)
+              : calcBundlePreview(rawVal, hpp, feePct, minTarget);
+
+          document.getElementById(`after-price-${actionId}`).textContent = formatRupiah(preview.price);
+          document.getElementById(`after-fee-${actionId}`).textContent = `-${formatRupiah(preview.fee)}`;
+          const profitEl = document.getElementById(`after-profit-${actionId}`);
+          profitEl.textContent = formatRupiah(preview.profit);
+          profitEl.className = `px-2.5 py-2 text-right ${
+            preview.risk === 'BONCOS'
+              ? 'text-rose-600 dark:text-rose-400'
+              : preview.risk === 'WASPADA'
+              ? 'text-amber-700 dark:text-amber-400'
+              : 'text-emerald-700 dark:text-emerald-400'
+          }`;
+          document.getElementById(`risk-badge-${actionId}`).innerHTML = riskBadgeHtml(preview.risk);
+
+          const warnEl = document.getElementById(`override-warn-${actionId}`);
+          const approveBtn = document.getElementById(`approve-btn-${actionId}`);
+          if (preview.risk === 'BONCOS') {
+            warnEl.classList.remove('hidden');
+            approveBtn.disabled = true;
+          } else {
+            warnEl.classList.add('hidden');
+            approveBtn.disabled = false;
+          }
+        });
+      });
+
+      listEl.querySelectorAll('.approve-btn').forEach((btn) => {
+        btn.addEventListener('click', () =>
+          handleApprove(btn.dataset.approveId, btn.dataset.actionType, Number(btn.dataset.targetMenuId || 0), btn)
+        );
+      });
+
+      listEl.querySelectorAll('.reject-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openRejectModal(btn.dataset.rejectId, btn.dataset.rejectTitle));
+      });
+    }
+
+    function renderFilterPills() {
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        const active = pill.dataset.filter === appState.catalogFilter;
+        pill.className = active
+          ? 'filter-pill rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition'
+          : 'filter-pill rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+      });
+    }
+
+    function renderCatalog(menus, bundles) {
+      renderFilterPills();
+      const minProfitInput = parseInt(document.getElementById('input-min-profit').value, 10);
+      const minTarget = Number.isFinite(minProfitInput) && minProfitInput >= 0 ? minProfitInput : 5000;
+      const query = appState.catalogSearch.trim().toLowerCase();
+
+      const filteredMenus = menus.filter((m) => {
+        if (query && !String(m.name || '').toLowerCase().includes(query)) {
+          return false;
+        }
+        if (appState.catalogFilter === 'PROMO') {
+          return Number(m.active_discount_pct) > 0;
+        }
+        if (appState.catalogFilter !== 'ALL') {
+          return m.performance_category === appState.catalogFilter;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('catalog-tbody');
+      if (!filteredMenus.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="px-4 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+              Tidak ada menu yang cocok dengan filter atau kata kunci pencarian.
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filteredMenus
+          .map((m) => {
+            const isPromo = Number(m.active_discount_pct) > 0;
+            const isJustUpdated = Number(appState.highlightedMenuId) === Number(m.id);
+            const rowClass = isJustUpdated
+              ? 'row-just-updated'
+              : isPromo
+              ? 'bg-emerald-50/60 dark:bg-emerald-500/10'
+              : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/60';
+            const profitClass =
+              m.net_profit <= 0
+                ? 'text-rose-600 font-bold dark:text-rose-400'
+                : m.net_profit < minTarget
+                ? 'text-amber-700 font-bold dark:text-amber-400'
+                : 'text-emerald-700 font-bold dark:text-emerald-400';
+            const discCell = isPromo
+              ? `
+                <div class="flex flex-col items-center gap-1">
+                  <span class="inline-flex items-center rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white shadow-sm">-${formatPct(m.active_discount_pct)}</span>
+                  <button
+                    type="button"
+                    data-copy-menu-id="${m.id}"
+                    class="copy-menu-promo inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-emerald-700 transition hover:bg-emerald-50 dark:border-emerald-500/40 dark:bg-slate-800 dark:text-emerald-300 dark:hover:bg-emerald-500/20"
+                  >
+                    <i data-lucide="copy" class="h-2.5 w-2.5"></i>
+                    <span>Salin Teks Promo</span>
+                  </button>
+                </div>
+              `
+              : '<span class="text-xs font-medium text-slate-400 dark:text-slate-500">Normal</span>';
+
+            return `
+              <tr data-menu-row-id="${m.id}" class="${rowClass} transition-colors duration-200">
+                <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">
+                  ${escapeHtml(m.name)}
+                </td>
+                <td class="px-4 py-3">
+                  <span class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(m.category)}</span>
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-300">
+                  ${m.weekly_sales}${perfBadgeHtml(m.performance_category)}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 text-right tabular-nums text-slate-600 dark:text-slate-400">${formatRupiah(m.hpp)}</td>
+                <td class="whitespace-nowrap px-4 py-3 text-right tabular-nums ${isPromo ? 'text-slate-400 line-through dark:text-slate-500' : 'text-slate-800 font-medium dark:text-slate-200'}">${formatRupiah(m.base_price)}</td>
+                <td class="px-4 py-3 text-center">${discCell}</td>
+                <td class="whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums text-slate-900 dark:text-white">${formatRupiah(m.effective_price)}</td>
+                <td class="whitespace-nowrap px-4 py-3 text-right tabular-nums text-slate-500 dark:text-slate-400">-${formatRupiah(m.platform_fee)}</td>
+                <td class="whitespace-nowrap px-4 py-3 text-right tabular-nums ${profitClass}">
+                  ${formatRupiah(m.net_profit)}
+                  <span class="ml-1 text-[10px] font-normal text-slate-500 dark:text-slate-400">(${m.margin_pct}%)</span>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        tbody.querySelectorAll('.copy-menu-promo').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = menus.find((m) => Number(m.id) === Number(btn.dataset.copyMenuId));
+            if (target) copyTextToClipboard(buildMenuPromoCopy(target));
+          });
+        });
+      }
+
+      document.getElementById('bundle-count-label').textContent = `${bundles.length} paket`;
+      const emptyEl = document.getElementById('bundles-empty');
+      const gridEl = document.getElementById('bundles-grid');
+      if (!bundles.length) {
+        emptyEl.classList.remove('hidden');
+        gridEl.classList.add('hidden');
+        gridEl.classList.remove('grid');
+        gridEl.innerHTML = '';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+      gridEl.classList.add('grid');
+      gridEl.innerHTML = bundles
+        .map((b) => {
+          const fee = Math.round(Number(b.bundle_price) * (Number(b.platform_fee_pct) / 100));
+          return `
+            <div class="animate-fade-slide-in rounded-xl border border-teal-200 bg-gradient-to-br from-teal-50/60 to-emerald-50/30 p-4 shadow-sm dark:border-teal-500/30 dark:from-teal-950/40 dark:to-emerald-950/25">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-flex items-center rounded-md bg-teal-600 px-2 py-0.5 text-[10px] font-bold text-white">${escapeHtml(b.status)}</span>
+                  <h4 class="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(b.bundle_name)}</h4>
+                  <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">${(b.menu_names || []).map(escapeHtml).join(' + ')}</p>
+                </div>
+                <div class="text-right tabular-nums">
+                  <div class="text-base font-bold text-teal-800 dark:text-teal-300">${formatRupiah(b.bundle_price)}</div>
+                  <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Harga paket</div>
+                </div>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-white/80 p-2 text-center text-[11px] tabular-nums ring-1 ring-inset ring-teal-100 dark:bg-slate-900/70 dark:ring-teal-500/20">
+                <div>
+                  <div class="text-slate-500 dark:text-slate-400">Total HPP</div>
+                  <div class="font-bold text-slate-800 dark:text-slate-100">${formatRupiah(b.total_hpp)}</div>
+                </div>
+                <div>
+                  <div class="text-slate-500 dark:text-slate-400">Komisi (${formatPct(b.platform_fee_pct)})</div>
+                  <div class="font-bold text-slate-800 dark:text-slate-100">-${formatRupiah(fee)}</div>
+                </div>
+                <div>
+                  <div class="text-slate-500 dark:text-slate-400">Laba Bersih</div>
+                  <div class="font-bold text-emerald-700 dark:text-emerald-400">${formatRupiah(b.net_profit)}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-copy-bundle-id="${b.id}"
+                class="copy-bundle-promo mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-teal-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-teal-700 transition hover:bg-teal-50 active:scale-[0.98] dark:border-teal-500/40 dark:bg-slate-900 dark:text-teal-300 dark:hover:bg-teal-500/20"
+              >
+                <i data-lucide="copy" class="h-3 w-3"></i>
+                <span>Salin Teks Promo</span>
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      gridEl.querySelectorAll('.copy-bundle-promo').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = bundles.find((b) => Number(b.id) === Number(btn.dataset.copyBundleId));
+          if (target) copyTextToClipboard(buildBundlePromoCopy(target));
+        });
+      });
+    }
+
+    function friendlyDetailRowsHtml(rows) {
+      if (!rows || !rows.length) return '';
+      return `
+        <dl class="mt-2 grid grid-cols-1 gap-x-4 gap-y-1.5 rounded-lg border border-slate-200/80 bg-slate-50/90 p-3 text-[11px] sm:grid-cols-2 dark:border-slate-700 dark:bg-slate-900/70">
+          ${rows
+            .map(
+              ([label, value, valueClass]) => `
+                <div class="flex items-baseline justify-between gap-2 sm:flex-col sm:items-start sm:gap-0.5">
+                  <dt class="font-medium text-slate-500 dark:text-slate-400">${escapeHtml(label)}</dt>
+                  <dd class="font-semibold tabular-nums ${valueClass || 'text-slate-800 dark:text-slate-100'}">${escapeHtml(value)}</dd>
+                </div>
+              `
+            )
+            .join('')}
+        </dl>
+      `;
+    }
+
+    function riskTextClass(status) {
+      if (status === 'BONCOS') return 'text-rose-600 dark:text-rose-400';
+      if (status === 'WASPADA') return 'text-amber-700 dark:text-amber-400';
+      return 'text-emerald-700 dark:text-emerald-400';
+    }
+
+    function riskFriendlyLabel(status) {
+      if (status === 'BONCOS') return 'Rugi (Diblokir)';
+      if (status === 'WASPADA') return 'Waspada (Di Bawah Target)';
+      return 'Aman';
+    }
+
+    function buildFriendlyAuditRows(log) {
+      const d = log.details || {};
+      const rows = [];
+      const isDiscount = d.action_type === 'DISCOUNT';
+      const isBundle = d.action_type === 'BUNDLE';
+
+      rows.push([
+        'Jenis Aksi',
+        isDiscount ? 'Promo Diskon' : isBundle ? 'Paket Bundling' : 'Usulan Promo',
+      ]);
+
+      if (isDiscount) {
+        if (d.menu_name) rows.push(['Menu', d.menu_name]);
+        if (d.approved_discount_pct !== undefined) {
+          const discText =
+            d.original_discount_pct !== undefined &&
+            Math.abs(Number(d.original_discount_pct) - Number(d.approved_discount_pct)) > 0.01
+              ? `${formatPct(d.approved_discount_pct)} (dari usulan ${formatPct(d.original_discount_pct)})`
+              : formatPct(d.approved_discount_pct);
+          rows.push(['Diskon Diterapkan', discText]);
+        }
+        if (d.after_profit !== undefined) {
+          rows.push([
+            'Estimasi Laba Bersih',
+            `${formatRupiah(d.after_profit)}/porsi`,
+            riskTextClass(d.risk_status),
+          ]);
+        }
+      } else if (isBundle) {
+        if (d.bundle_name) rows.push(['Nama Paket', d.bundle_name]);
+        if (Array.isArray(d.menu_names) && d.menu_names.length) {
+          rows.push(['Isi Paket', d.menu_names.join(' + ')]);
+        }
+        if (d.approved_bundle_price !== undefined) {
+          const priceText =
+            d.original_bundle_price !== undefined &&
+            Number(d.original_bundle_price) !== Number(d.approved_bundle_price)
+              ? `${formatRupiah(d.approved_bundle_price)} (dari usulan ${formatRupiah(d.original_bundle_price)})`
+              : formatRupiah(d.approved_bundle_price);
+          rows.push(['Harga Paket', priceText]);
+        }
+        if (d.net_profit !== undefined) {
+          rows.push([
+            'Estimasi Laba Bersih',
+            `${formatRupiah(d.net_profit)}/paket`,
+            riskTextClass(d.risk_status),
+          ]);
+        }
+      } else if (d.title) {
+        rows.push(['Usulan', d.title]);
+      }
+
+      if (d.platform_fee_pct !== undefined) {
+        rows.push(['Komisi Aplikasi', formatPct(d.platform_fee_pct)]);
+      }
+      if (d.risk_status) {
+        rows.push(['Status Margin', riskFriendlyLabel(d.risk_status), riskTextClass(d.risk_status)]);
+      }
+      rows.push(['Aktor', log.actor_name || 'Pemilik UMKM']);
+      if (log.decision === 'REJECTED' && d.reason) {
+        rows.push(['Alasan Penolakan', d.reason, 'text-rose-700 dark:text-rose-300']);
+      }
+      rows.push(['Waktu Keputusan', log.created_at || '-']);
+      return rows;
+    }
+
+    function renderAuditLogs(logs) {
+      document.getElementById('audit-count-pill').textContent = logs.length;
+      const emptyEl = document.getElementById('audit-empty');
+      const wrapEl = document.getElementById('audit-table-wrap');
+      const tbody = document.getElementById('audit-tbody');
+
+      if (!logs.length) {
+        emptyEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+        tbody.innerHTML = '';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      wrapEl.classList.remove('hidden');
+      tbody.innerHTML = logs
+        .map((log) => {
+          let decBadge = '<span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">Disetujui</span>';
+          if (log.decision === 'EDITED_AND_APPROVED') {
+            decBadge = '<span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-500/20 dark:text-sky-300">Diedit &amp; Disetujui</span>';
+          } else if (log.decision === 'REJECTED') {
+            decBadge = '<span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">Ditolak</span>';
+          }
+
+          const detailRows = buildFriendlyAuditRows(log);
+
+          return `
+            <tr class="align-top hover:bg-slate-50/70 dark:hover:bg-slate-800/60">
+              <td class="whitespace-nowrap px-4 py-3 text-xs text-slate-500 tabular-nums dark:text-slate-400">${escapeHtml(log.created_at)}</td>
+              <td class="whitespace-nowrap px-4 py-3">${decBadge}</td>
+              <td class="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(log.actor_name)}</td>
+              <td class="px-4 py-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300">${escapeHtml(log.summary)}</td>
+              <td class="px-4 py-3 text-right">
+                <details class="inline-block max-w-sm text-left">
+                  <summary class="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-teal-700 transition hover:bg-teal-50 dark:border-slate-700 dark:bg-slate-800 dark:text-teal-300 dark:hover:bg-slate-700">
+                    <i data-lucide="chevron-right" class="chevron-icon h-3 w-3"></i>
+                    <span>Lihat rincian</span>
+                  </summary>
+                  ${friendlyDetailRowsHtml(detailRows)}
+                </details>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function getStepDisplayMeta(step) {
+      if (step.type === 'GUARDRAIL_BLOCK') {
+        return TRACE_META.GUARDRAIL_BLOCK;
+      }
+      if (step.type === 'FINAL_RESPONSE') {
+        return TRACE_META.FINAL_RESPONSE;
+      }
+      return (
+        TRACE_META[step.tool_name] || {
+          title: step.tool_name || 'Menjalankan Langkah Analisis',
+          badge: 'Analisis',
+          badgeClass: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+        }
+      );
+    }
+
+    function buildFriendlyTraceRows(step) {
+      const r = step.result || {};
+      const args = step.arguments || {};
+      const rows = [];
+      const sim = r.simulation || r;
+
+      if (step.tool_name === 'get_menu_performance') {
+        const s = r.summary || {};
+        if (s.total_menus !== undefined) rows.push(['Jumlah Menu', `${s.total_menus} menu`]);
+        if (r.platform_fee_pct !== undefined || args.platform_fee_pct !== undefined) {
+          rows.push(['Komisi Aplikasi', formatPct(r.platform_fee_pct ?? args.platform_fee_pct)]);
+        }
+        if (r.min_profit_target !== undefined) {
+          rows.push(['Target Laba Minimal', formatRupiah(r.min_profit_target)]);
+        }
+        if (s.laris_count !== undefined) {
+          rows.push(['Komposisi Performa', `${s.laris_count} Laris • ${s.sedang_count ?? 0} Sedang • ${s.sepi_count ?? 0} Sepi`]);
+        }
+        if (s.avg_net_profit !== undefined) {
+          rows.push(['Rata-rata Laba / Porsi', formatRupiah(s.avg_net_profit), 'text-emerald-700 dark:text-emerald-400']);
+        }
+        if (Array.isArray(s.slowest_menus) && s.slowest_menus.length) {
+          rows.push(['Menu Kurang Laris', s.slowest_menus.join(', ')]);
+        }
+        return rows;
+      }
+
+      if (step.tool_name === 'simulate_promo_margin' || step.tool_name === 'propose_discount_promo') {
+        if (sim.menu_name || r.menu_name) rows.push(['Menu', sim.menu_name || r.menu_name]);
+        if (sim.discount_pct !== undefined || args.discount_pct !== undefined) {
+          rows.push(['Diskon', formatPct(sim.discount_pct ?? args.discount_pct)]);
+        }
+        if (sim.discounted_price !== undefined) {
+          rows.push(['Harga Setelah Diskon', formatRupiah(sim.discounted_price)]);
+        }
+        if (sim.platform_fee_pct !== undefined || args.platform_fee_pct !== undefined) {
+          const feeLabel = sim.platform_fee !== undefined
+            ? `${formatRupiah(sim.platform_fee)} (${formatPct(sim.platform_fee_pct)})`
+            : formatPct(args.platform_fee_pct);
+          rows.push(['Komisi Aplikasi', feeLabel]);
+        }
+        if (sim.hpp !== undefined) rows.push(['HPP Bahan', formatRupiah(sim.hpp)]);
+        if (sim.net_profit !== undefined || r.net_profit !== undefined) {
+          const profitVal = sim.net_profit ?? r.net_profit;
+          rows.push([
+            'Estimasi Laba',
+            `${formatRupiah(profitVal)}/porsi`,
+            riskTextClass(sim.risk_status || r.risk_status),
+          ]);
+        }
+        if (sim.max_safe_discount_pct !== undefined || r.max_safe_discount_pct !== undefined) {
+          rows.push([
+            'Batas Diskon Aman',
+            formatPct(sim.max_safe_discount_pct ?? r.max_safe_discount_pct),
+            'text-emerald-700 dark:text-emerald-400',
+          ]);
+        }
+        if (sim.risk_status || r.risk_status) {
+          rows.push([
+            'Status',
+            riskFriendlyLabel(sim.risk_status || r.risk_status),
+            riskTextClass(sim.risk_status || r.risk_status),
+          ]);
+        }
+        return rows;
+      }
+
+      if (step.tool_name === 'simulate_bundle_margin' || step.tool_name === 'propose_bundle_promo') {
+        const names = Array.isArray(sim.menu_names) ? sim.menu_names.join(' + ') : '';
+        if (r.bundle_name || args.bundle_name) rows.push(['Nama Paket', r.bundle_name || args.bundle_name]);
+        if (names) rows.push(['Isi Paket', names]);
+        if (sim.bundle_price !== undefined || args.bundle_price !== undefined) {
+          rows.push(['Harga Paket', formatRupiah(sim.bundle_price ?? args.bundle_price)]);
+        }
+        if (sim.bundle_discount_pct !== undefined) {
+          rows.push(['Hemat Pelanggan', formatPct(sim.bundle_discount_pct)]);
+        }
+        if (sim.total_hpp !== undefined) rows.push(['Total HPP', formatRupiah(sim.total_hpp)]);
+        if (sim.platform_fee_pct !== undefined || args.platform_fee_pct !== undefined) {
+          const feeLabel = sim.platform_fee !== undefined
+            ? `${formatRupiah(sim.platform_fee)} (${formatPct(sim.platform_fee_pct)})`
+            : formatPct(args.platform_fee_pct);
+          rows.push(['Komisi Aplikasi', feeLabel]);
+        }
+        if (sim.net_profit !== undefined || r.net_profit !== undefined) {
+          const profitVal = sim.net_profit ?? r.net_profit;
+          rows.push([
+            'Estimasi Laba',
+            `${formatRupiah(profitVal)}/paket`,
+            riskTextClass(sim.risk_status || r.risk_status),
+          ]);
+        }
+        if (sim.min_safe_bundle_price !== undefined || r.min_safe_bundle_price !== undefined) {
+          rows.push([
+            'Harga Minimal Aman',
+            formatRupiah(sim.min_safe_bundle_price ?? r.min_safe_bundle_price),
+            'text-emerald-700 dark:text-emerald-400',
+          ]);
+        }
+        if (sim.risk_status || r.risk_status) {
+          rows.push([
+            'Status',
+            riskFriendlyLabel(sim.risk_status || r.risk_status),
+            riskTextClass(sim.risk_status || r.risk_status),
+          ]);
+        }
+        return rows;
+      }
+
+      return rows;
+    }
+
+    function renderTrace(trace, finalResponse) {
+      appState.lastTrace = trace || [];
+      appState.lastFinalResponse = finalResponse || '';
+
+      const emptyEl = document.getElementById('trace-empty');
+      const listEl = document.getElementById('trace-list');
+      const badgeEl = document.getElementById('trace-step-badge');
+      const finalCard = document.getElementById('final-response-card');
+      const finalContent = document.getElementById('final-response-content');
+
+      if (!appState.lastTrace.length) {
+        emptyEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        badgeEl.classList.add('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        badgeEl.classList.remove('hidden');
+        badgeEl.textContent = `${appState.lastTrace.length} langkah`;
+
+        listEl.innerHTML = appState.lastTrace
+          .map((step, idx) => {
+            const isBlock = step.type === 'GUARDRAIL_BLOCK';
+            const isFinal = step.type === 'FINAL_RESPONSE';
+            const meta = getStepDisplayMeta(step);
+
+            const cardClass = isBlock
+              ? 'border-rose-300 bg-rose-50/90 dark:border-rose-500/50 dark:bg-rose-950/40'
+              : isFinal
+              ? 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-500/40 dark:bg-emerald-950/35'
+              : 'border-slate-200 bg-white dark:border-slate-700/80 dark:bg-slate-800/70';
+
+            const circleClass = isBlock
+              ? 'bg-rose-600 text-white'
+              : isFinal
+              ? 'bg-emerald-600 text-white'
+              : 'bg-teal-600 text-white';
+
+            const noteHtml = step.agent_note
+              ? `<p class="mb-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] italic text-slate-600 ring-1 ring-inset ring-slate-200/70 dark:bg-slate-900/70 dark:text-slate-300 dark:ring-slate-700">"${escapeHtml(step.agent_note)}"</p>`
+              : '';
+
+            const detailRows = !isFinal ? buildFriendlyTraceRows(step) : [];
+            const detailsBlock = detailRows.length
+              ? `
+                <details class="mt-2">
+                  <summary class="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300">
+                    <i data-lucide="chevron-right" class="chevron-icon h-3 w-3"></i>
+                    <span>Lihat rincian</span>
+                  </summary>
+                  ${friendlyDetailRowsHtml(detailRows)}
+                </details>
+              `
+              : '';
+
+            return `
+              <div
+                style="animation-delay: ${Math.min(idx * 55, 280)}ms"
+                class="trace-line animate-fade-slide-in relative flex gap-3"
+              >
+                <div class="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold shadow-sm ${circleClass}">
+                  ${step.step_number}
+                </div>
+                <div class="min-w-0 flex-1 rounded-xl border p-3 shadow-sm ${cardClass}">
+                  <div class="mb-1.5 flex flex-wrap items-center gap-2">
+                    <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${meta.badgeClass}">${escapeHtml(meta.badge)}</span>
+                    <span class="text-xs font-bold ${isBlock ? 'text-rose-900 dark:text-rose-200' : 'text-slate-900 dark:text-white'}">${escapeHtml(meta.title)}</span>
+                  </div>
+                  ${noteHtml}
+                  <p class="text-xs leading-relaxed ${isBlock ? 'font-semibold text-rose-800 dark:text-rose-300' : 'text-slate-700 dark:text-slate-300'}">
+                    ${escapeHtml(step.result_summary)}
+                  </p>
+                  ${detailsBlock}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      if (appState.lastFinalResponse) {
+        finalCard.classList.remove('hidden');
+        finalContent.innerHTML = renderSimpleMarkdown(appState.lastFinalResponse);
+      } else {
+        finalCard.classList.add('hidden');
+        finalContent.innerHTML = '';
+      }
+
+      lucide.createIcons();
+    }
+
+    function startLoadingMessages() {
+      stopLoadingMessages();
+      const textEl = document.getElementById('trace-loading-text');
+      let idx = 0;
+      textEl.textContent = LOADING_MESSAGES[0];
+      appState.loadingTimer = setInterval(() => {
+        idx = (idx + 1) % LOADING_MESSAGES.length;
+        textEl.textContent = LOADING_MESSAGES[idx];
+      }, 1900);
+    }
+
+    function stopLoadingMessages() {
+      if (appState.loadingTimer) {
+        clearInterval(appState.loadingTimer);
+        appState.loadingTimer = null;
+      }
+    }
+
+    async function fetchState() {
+      try {
+        const feePct = getCurrentFeePct();
+        const res = await fetch(`/api/state?platform_fee_pct=${encodeURIComponent(feePct)}`);
+        const data = await res.json();
+        renderState(data);
+      } catch (_err) {
+        showToast('Gagal memuat data dari server.', 'error');
+      }
+    }
+
+    async function handleRunAgent(event) {
+      event.preventDefault();
+      if (appState.isRunning) return;
+
+      const instruction = document.getElementById('input-instruction').value.trim();
+      const feePct = getCurrentFeePct();
+      const minProfit = parseInt(document.getElementById('input-min-profit').value, 10);
+
+      if (!instruction) {
+        showToast('Tulis instruksi atau pilih salah satu Template Strategi Cepat terlebih dahulu.', 'warning');
+        return;
+      }
+
+      appState.isRunning = true;
+      const runBtn = document.getElementById('btn-run-agent');
+      const errorBox = document.getElementById('agent-error-box');
+      const loadingEl = document.getElementById('trace-loading');
+      const emptyEl = document.getElementById('trace-empty');
+      const listEl = document.getElementById('trace-list');
+      const finalCard = document.getElementById('final-response-card');
+
+      errorBox.classList.add('hidden');
+      emptyEl.classList.add('hidden');
+      listEl.classList.add('hidden');
+      finalCard.classList.add('hidden');
+      loadingEl.classList.remove('hidden');
+      startLoadingMessages();
+
+      runBtn.disabled = true;
+      runBtn.innerHTML = '<span class="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></span><span>Agen Bekerja...</span>';
+
+      try {
+        const res = await fetch('/api/agent/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            instruction,
+            platform_fee_pct: feePct,
+            min_profit_target: Number.isFinite(minProfit) && minProfit >= 0 ? minProfit : 5000,
+          }),
+        });
+        const data = await res.json();
+
+        stopLoadingMessages();
+        loadingEl.classList.add('hidden');
+        renderTrace(data.trace || [], data.final_response || '');
+
+        if (data.updated_state) {
+          renderState(data.updated_state);
+        }
+
+        if (!res.ok || !data.ok) {
+          errorBox.classList.remove('hidden');
+          document.getElementById('agent-error-text').textContent =
+            data.error_message || 'Terjadi kesalahan saat menjalankan agen.';
+          showToast(data.error_message || 'Agen gagal dijalankan.', 'error');
+        } else {
+          const blocks = (data.trace || []).filter((s) => s.type === 'GUARDRAIL_BLOCK').length;
+          if (blocks > 0) {
+            showToast(`Selesai! Proteksi anti-boncos memblokir ${blocks} usulan & menyusun alternatif aman.`, 'warning');
+          } else {
+            showToast('Analisis agen selesai. Silakan tinjau draf di Antrean Persetujuan Pemilik.', 'success');
+          }
+        }
+      } catch (_err) {
+        stopLoadingMessages();
+        loadingEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        errorBox.classList.remove('hidden');
+        document.getElementById('agent-error-text').textContent = 'Tidak dapat terhubung ke backend Flask.';
+        showToast('Koneksi ke server gagal.', 'error');
+      } finally {
+        stopLoadingMessages();
+        appState.isRunning = false;
+        runBtn.disabled = false;
+        runBtn.innerHTML = '<i data-lucide="play" class="h-4 w-4"></i><span>Jalankan Agen AI</span>';
+        lucide.createIcons();
+      }
+    }
+
+    async function handleApprove(actionId, actionType, targetMenuId, btnEl) {
+      const overrideInput = document.getElementById(`override-${actionId}`);
+      const payload = { actor_name: 'Pemilik UMKM' };
+      if (overrideInput) {
+        const val = parseFloat(overrideInput.value);
+        if (Number.isFinite(val)) {
+          if (actionType === 'DISCOUNT') {
+            payload.custom_discount_pct = val;
+          } else {
+            payload.custom_bundle_price = Math.round(val);
+          }
+        }
+      }
+
+      const origHtml = btnEl.innerHTML;
+      btnEl.disabled = true;
+      btnEl.textContent = 'Menerapkan...';
+
+      try {
+        const res = await fetch(`/api/actions/${actionId}/approve`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || 'Gagal menyetujui promo.', 'error');
+          btnEl.disabled = false;
+          btnEl.innerHTML = origHtml;
+          lucide.createIcons();
+          return;
+        }
+
+        if (actionType === 'DISCOUNT' && targetMenuId > 0) {
+          appState.highlightedMenuId = targetMenuId;
+          if (appState.highlightTimer) clearTimeout(appState.highlightTimer);
+          appState.highlightTimer = setTimeout(() => {
+            const prevRow = document.querySelector(`[data-menu-row-id="${targetMenuId}"]`);
+            if (prevRow) prevRow.classList.remove('row-just-updated');
+            appState.highlightedMenuId = null;
+          }, 1500);
+        }
+
+        renderState(data.updated_state);
+        showToast(data.message || 'Promo berhasil disetujui & diterapkan.', 'success');
+      } catch (_err) {
+        showToast('Gagal menghubungi server saat menyetujui.', 'error');
+        btnEl.disabled = false;
+        btnEl.innerHTML = origHtml;
+        lucide.createIcons();
+      }
+    }
+
+    function openRejectModal(actionId, title) {
+      appState.rejectTargetId = actionId;
+      document.getElementById('reject-modal-title').textContent = title || `Aksi #${actionId}`;
+      document.getElementById('reject-reason-input').value = '';
+      const modal = document.getElementById('reject-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRejectModal() {
+      appState.rejectTargetId = null;
+      const modal = document.getElementById('reject-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function confirmReject() {
+      const actionId = appState.rejectTargetId;
+      if (!actionId) return;
+      const actorName = document.getElementById('reject-actor-input').value.trim() || 'Pemilik UMKM';
+      const reason = document.getElementById('reject-reason-input').value.trim() || 'Tidak sesuai kebutuhan saat ini';
+
+      try {
+        const res = await fetch(`/api/actions/${actionId}/reject`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ actor_name: actorName, reason }),
+        });
+        const data = await res.json();
+        closeRejectModal();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || 'Gagal menolak usulan.', 'error');
+          return;
+        }
+        renderState(data.updated_state);
+        showToast('Usulan ditolak dan tercatat di Audit Log.', 'info');
+      } catch (_err) {
+        closeRejectModal();
+        showToast('Gagal menghubungi server saat menolak.', 'error');
+      }
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function confirmResetDemo() {
+      try {
+        const res = await fetch('/api/demo/reset', { method: 'POST' });
+        const data = await res.json();
+        closeResetModal();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || 'Gagal mereset simulasi.', 'error');
+          return;
+        }
+        document.getElementById('input-platform-fee').value = '25';
+        document.getElementById('input-min-profit').value = '5000';
+        document.getElementById('catalog-search-input').value = '';
+        document.getElementById('catalog-search-clear').classList.add('hidden');
+        appState.catalogFilter = 'ALL';
+        appState.catalogSearch = '';
+        appState.highlightedMenuId = null;
+        document.getElementById('agent-error-box').classList.add('hidden');
+        renderTrace([], '');
+        renderState(data.updated_state);
+        showToast('Simulasi berhasil direset ke kondisi awal.', 'success');
+      } catch (_err) {
+        closeResetModal();
+        showToast('Gagal menghubungi server saat reset.', 'error');
+      }
+    }
+
+    function switchTab(tab) {
+      appState.activeTab = tab;
+      const btnCatalog = document.getElementById('tab-btn-catalog');
+      const btnAudit = document.getElementById('tab-btn-audit');
+      const panelCatalog = document.getElementById('tab-panel-catalog');
+      const panelAudit = document.getElementById('tab-panel-audit');
+
+      if (tab === 'catalog') {
+        btnCatalog.className = 'inline-flex items-center gap-2 border-b-2 border-emerald-600 px-4 pb-3 pt-1 text-sm font-bold text-emerald-700 transition dark:border-emerald-400 dark:text-emerald-400';
+        btnAudit.className = 'inline-flex items-center gap-2 border-b-2 border-transparent px-4 pb-3 pt-1 text-sm font-semibold text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200';
+        panelCatalog.classList.remove('hidden');
+        panelAudit.classList.add('hidden');
+      } else {
+        btnAudit.className = 'inline-flex items-center gap-2 border-b-2 border-emerald-600 px-4 pb-3 pt-1 text-sm font-bold text-emerald-700 transition dark:border-emerald-400 dark:text-emerald-400';
+        btnCatalog.className = 'inline-flex items-center gap-2 border-b-2 border-transparent px-4 pb-3 pt-1 text-sm font-semibold text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200';
+        panelAudit.classList.remove('hidden');
+        panelCatalog.classList.add('hidden');
+      }
+    }
+
+    // Event bindings
+    document.getElementById('agent-form').addEventListener('submit', handleRunAgent);
+    document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+    document.getElementById('btn-reset-demo').addEventListener('click', openResetModal);
+    document.getElementById('reset-cancel-btn').addEventListener('click', closeResetModal);
+    document.getElementById('reset-confirm-btn').addEventListener('click', confirmResetDemo);
+    document.getElementById('reject-modal-close').addEventListener('click', closeRejectModal);
+    document.getElementById('reject-cancel-btn').addEventListener('click', closeRejectModal);
+    document.getElementById('reject-confirm-btn').addEventListener('click', confirmReject);
+    document.getElementById('tab-btn-catalog').addEventListener('click', () => switchTab('catalog'));
+    document.getElementById('tab-btn-audit').addEventListener('click', () => switchTab('audit'));
+
+    document.getElementById('input-platform-fee').addEventListener('change', fetchState);
+    document.getElementById('input-min-profit').addEventListener('change', () => {
+      if (appState.data) {
+        renderCatalog(appState.data.menus || [], appState.data.active_bundles || []);
+        lucide.createIcons();
+      }
+    });
+
+    document.querySelectorAll('.filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        appState.catalogFilter = pill.dataset.filter;
+        if (appState.data) {
+          renderCatalog(appState.data.menus || [], appState.data.active_bundles || []);
+          lucide.createIcons();
+        }
+      });
+    });
+
+    const searchInput = document.getElementById('catalog-search-input');
+    const searchClear = document.getElementById('catalog-search-clear');
+    searchInput.addEventListener('input', () => {
+      appState.catalogSearch = searchInput.value;
+      searchClear.classList.toggle('hidden', !searchInput.value);
+      if (appState.data) {
+        renderCatalog(appState.data.menus || [], appState.data.active_bundles || []);
+        lucide.createIcons();
+      }
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      appState.catalogSearch = '';
+      searchClear.classList.add('hidden');
+      searchInput.focus();
+      if (appState.data) {
+        renderCatalog(appState.data.menus || [], appState.data.active_bundles || []);
+        lucide.createIcons();
+      }
+    });
+
+    document.querySelectorAll('.scenario-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scenario = SCENARIOS[btn.dataset.scenario];
+        if (!scenario) return;
+        document.getElementById('input-instruction').value = scenario.prompt;
+        document.getElementById('input-platform-fee').value = scenario.fee;
+        document.getElementById('input-min-profit').value = scenario.minProfit;
+        document.getElementById('input-instruction').focus();
+        fetchState();
+        showToast(`Template "${scenario.label}" dimuat. Klik "Jalankan Agen AI" untuk memulai.`, 'info');
+      });
+    });
+
+    // Initial load
+    syncThemeIcon();
+    lucide.createIcons();
+    fetchState();
+  </script>
+</body>
+</html>

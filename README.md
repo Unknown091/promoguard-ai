@@ -9,8 +9,8 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-CDN-06B6D4?logo=tailwindcss&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-10B981)
 
-- **Live Demo:** `[Tambahkan URL Live Demo Anda di sini — misal Hugging Face Spaces / Render]`
-- **Video Demo:** `[Tambahkan URL Video Demo Anda di sini]`
+- **Live Demo:** `https://quagion.pythonanywhere.com/`
+- **Video Demo:** `https://drive.google.com/file/d/1FB9kW_GAlbbQa_emT5jk9aDU59vo5_i0/view?usp=sharing`
 
 ---
 
